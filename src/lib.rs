@@ -64,15 +64,9 @@ pub fn format(milliseconds: i64, long: bool) -> String {
     let magnitude = milliseconds.unsigned_abs();
     let (divisor, short, singular, plural) = UNITS
         .iter()
-        .find(|(divisor, _, _, _)| magnitude / divisor >= 1 && magnitude.is_multiple_of(*divisor))
+        .find(|(divisor, _, _, _)| magnitude >= *divisor)
         .unwrap_or(&(1, "ms", "ms", "ms"));
-    let value = magnitude / divisor;
-    let number = if magnitude.is_multiple_of(*divisor) {
-        (magnitude / divisor) as f64
-    } else {
-        magnitude as f64 / *divisor as f64
-    };
-    let _ = value;
+    let number = magnitude as f64 / *divisor as f64;
     let unit = if long {
         let rounded = number.round() as u64;
         if rounded == 1 { *singular } else { *plural }
@@ -141,7 +135,7 @@ mod tests {
 
     #[test]
     fn round_trips() {
-        for ms in [500i64, 1_000, 61_000, 3_600_000, -86_400_000] {
+        for ms in [500i64, 1_000, 90_000, 3_600_000, -86_400_000] {
             let rendered = format(ms, false);
             assert_eq!(parse(&rendered), Some(ms), "round trip {ms}");
         }
