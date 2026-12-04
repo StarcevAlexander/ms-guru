@@ -1,0 +1,13 @@
+[package]
+name = "ms-guru"
+version = "0.1.0"
+edition = "2024"
+description = "ms-style duration parsing and formatting for Rust - strings like 2d, 1.5h, -3m to milliseconds and back, with long-form formatting (2 days), unit-aware round trips and negatives. Zero dependencies."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/StarcevAlexander/ms-guru"
+homepage = "https://github.com/StarcevAlexander/ms-guru"
+readme = "README.md"
+keywords = ["ms", "duration", "parse", "format", "time"]
+categories = ["date-and-time"]
+
+[dependencies]
